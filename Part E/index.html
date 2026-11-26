@@ -1,0 +1,50 @@
+<input type="text" id="search" placeholder="Search here">
+
+<script>
+    function debounce(callback, delay) {
+        var timer;
+
+        return function () {
+            clearTimeout(timer);
+
+            timer = setTimeout(function () {
+                callback();
+            }, delay);
+        };
+    }
+
+    function searchData() {
+        console.log("Searching...");
+    }
+
+    var searchBox = document.getElementById("search");
+
+    searchBox.addEventListener("input", debounce(searchData, 500));
+</script>
+
+
+
+<script>
+    function throttle(callback, delay) {
+        var flag = true;
+
+        return function () {
+            if (flag) {
+                callback();
+                flag = false;
+
+                setTimeout(function () {
+                    flag = true;
+                }, delay);
+            }
+        };
+    }
+
+    function scrollData() {
+        console.log("Scrolling...");
+    }
+
+    window.addEventListener("scroll", throttle(scrollData, 1000));
+</script>
+
+
